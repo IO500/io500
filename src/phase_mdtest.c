@@ -1,4 +1,15 @@
+#include <unistd.h>
+
 #include <phase_mdtest.h>
+
+void mdtest_check_precreated(char const * dir){
+  // mdtest silently reuses its test-dir.0-0 if it already exists
+  char path[PATH_MAX];
+  sprintf(path, "%s/%s/test-dir.0-0", opt.datadir, dir);
+  if(opt.rank == 0 && opt.aiori->access(path, F_OK, opt.backend_opt) == 0){
+    INVALID("Pre-created sub-directory found: %s\n", path);
+  }
+}
 
 void p_mdtest_run(u_argv_t * argv, FILE * out, mdtest_generic_res * d, mdtest_test_num_t test){
   mdtest_results_t * res = mdtest_run(argv->size, argv->vector, MPI_COMM_WORLD, out);

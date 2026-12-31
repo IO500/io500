@@ -45,6 +45,8 @@ static double run(void){
     return 0;
   }
 
+  mdtest_check_precreated("mdtest-hard");
+
   FILE * out = u_res_file_prep(p_mdtest_hard_write.name);
   p_mdtest_run(argv, out, & o.res, MDTEST_FILE_CREATE_NUM);
 
